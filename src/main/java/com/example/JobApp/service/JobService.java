@@ -12,7 +12,7 @@ public class JobService {
     @Autowired
     private JobRepo repo;
     public void addJob(JobPost jobPost){ //to add data
-        repo.addJob(jobPost);
+        repo.addJob(jobPost); //JobPost is actually an object which contains the details of a particular job
     }
 
     public List<JobPost> getAllJobs(){ //To view data, will return the list of all job posts
