@@ -1,17 +1,22 @@
 package com.example.JobApp.service;
-
 import com.example.JobApp.model.JobPost;
+import com.example.JobApp.repo.JobRepo;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Service
 public class JobService {
 
-    public void addJob(){
-
+    @Autowired
+    private JobRepo repo;
+    public void addJob(JobPost jobPost){ //to add data
+        repo.addJob(jobPost);
     }
 
-    public List<JobPost> getAllJobs(){ //will return the list of all job posts
+    public List<JobPost> getAllJobs(){ //To view data, will return the list of all job posts
 
-
+        return repo.getAllJobs();
     }
 }
