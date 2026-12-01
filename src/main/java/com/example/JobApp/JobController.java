@@ -42,5 +42,8 @@ public class JobController {
         return "viewalljobs";
     }
 
-
+    @GetMapping("contact")
+    public String contact(){
+        return "contact";
+    }
 }
