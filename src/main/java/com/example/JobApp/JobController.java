@@ -41,4 +41,6 @@ public class JobController {
         model.addAttribute("jobPosts", jobs); //attribute_name - name of variable to access data in JSP, value-
         return "viewalljobs";
     }
+
+
 }

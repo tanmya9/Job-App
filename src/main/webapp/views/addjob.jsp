@@ -7,7 +7,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Telusko Job Portal</title>
+    <title>Rolevia Job Portal</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
           rel="stylesheet"
@@ -96,7 +96,7 @@
 
 <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
     <div class="container">
-        <a class="navbar-brand" href="#"><i class="bi bi-briefcase-fill me-2"></i>Telusko Job Portal Web App</a>
+        <a class="navbar-brand" href="#"><i class="bi bi-briefcase-fill me-2"></i>Rolevia</a>
         <button class="navbar-toggler" type="button"
                 data-bs-toggle="collapse" data-bs-target="#navbarNav"
                 aria-controls="navbarNav" aria-expanded="false"
@@ -107,7 +107,7 @@
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item"><a class="nav-link" href="home"><i class="bi bi-house-door me-1"></i>Home</a></li>
                 <li class="nav-item"><a class="nav-link" href="viewalljobs"><i class="bi bi-list-ul me-1"></i>All Jobs</a></li>
-                <li class="nav-item"><a class="nav-link" href="https://telusko.com/"><i class="bi bi-envelope me-1"></i>Contact</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact"><i class="bi bi-envelope me-1"></i>Contact</a></li>
             </ul>
         </div>
     </div>
@@ -232,7 +232,7 @@
 </div>
 
 <footer>
-    &copy; 2026 Telusko Job Portal &middot; Built with Spring Boot
+    &copy; 2026 Rolevia Job Portal &middot; Built with Spring Boot
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
