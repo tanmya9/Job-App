@@ -35,8 +35,10 @@ public class JobRepo {
         return jobs;
     }
 
-    public void addJob(JobPost job){
+    public String addJob(JobPost job){
         jobs.add(job);
         System.out.println(jobs);
     }
+
+
 }

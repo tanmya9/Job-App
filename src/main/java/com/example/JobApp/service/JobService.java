@@ -19,4 +19,8 @@ public class JobService {
 
         return repo.getAllJobs();
     }
+
+    public String addjob(JobPost jobPost) {
+        return repo.addJob(jobPost);
+    }
 }
