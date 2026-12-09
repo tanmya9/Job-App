@@ -1,0 +1,11 @@
+/* Most styling now lives in theme.js and in each component's "sx" prop.
+   This file only keeps the footer at the bottom of short pages. */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
+}
