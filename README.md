@@ -1,6 +1,3 @@
-Here's an updated README for the new setup. Replace the whole file at `F:\JobApp\JobApp\README.md` with this:
-
-````markdown
 # JobApp - Full Stack Job Portal
 
 A full stack job portal with a **Spring Boot REST API** backend and a **React** frontend. You can view, search, add, edit and delete job posts, which are stored in PostgreSQL.
@@ -84,4 +81,32 @@ cd Job-App
    spring.jpa.hibernate.ddl-auto=update
    ```
 3. Open the `backend` folder in IntelliJ and run `JobAppApplication`.
-4. The API runs at
+4. The API runs at `http://localhost:8080`. Visit `/load` once to add sample data.
+
+### 3. Run the frontend
+```bash
+cd frontend
+npm install
+npm start
+```
+The app opens at `http://localhost:3000`.
+
+## Learning Objectives
+
+- Building REST APIs with Spring Boot
+- Controller, Service and Repository layers
+- Spring Data JPA, Hibernate and derived query methods
+- Connecting Spring Boot to PostgreSQL
+- Handling CORS between React and Spring Boot
+- Consuming a REST API from React with Axios
+
+## Future Improvements
+
+- Add user authentication (Spring Security + JWT)
+- Add pagination and sorting
+- Add input validation and error handling
+- Deploy backend and frontend online
+
+---
+
+**Author:** Tanmya Srivastava
