@@ -1,127 +1,87 @@
+Here's an updated README for the new setup. Replace the whole file at `F:\JobApp\JobApp\README.md` with this:
 
-# JobApp - Job Portal
+````markdown
+# JobApp - Full Stack Job Portal
 
-A simple Job Portal application built using Java and Spring Boot. This project demonstrates the basics of Spring MVC, dependency injection, and the MVC architecture.
+A full stack job portal with a **Spring Boot REST API** backend and a **React** frontend. You can view, search, add, edit and delete job posts, which are stored in PostgreSQL.
 
 ## Features
 
-- View the home page
-- Add new job posts through a form
-- View all available job posts
-- Handle form submissions using Spring MVC
-- Store job posts in an in-memory ArrayList
+- View all job posts
+- Search jobs by keyword (profile or description)
+- Add, edit and delete job posts
+- REST API with full CRUD
+- Data stored in PostgreSQL using Spring Data JPA
+- Modern, responsive UI built with Material UI
 
-## Technologies Used
+## Tech Stack
 
-- Java
-- Spring Boot
-- Spring MVC
-- JSP
-- HTML
-- CSS
-- Maven
+**Backend:** Java 21, Spring Boot, Spring Web (REST), Spring Data JPA, Hibernate, PostgreSQL, Lombok, Maven
+
+**Frontend:** React, React Router, Axios, Material UI
 
 ## Project Structure
 
 ```text
 JobApp/
-├── src/
-│   └── main/
-│       ├── java/
-│       │   └── com/example/JobApp/
-│       │       ├── controller/
-│       │       │   └── JobController.java
-│       │       ├── model/
-│       │       │   └── JobPost.java
-│       │       ├── service/
-│       │       │   └── JobService.java
-│       │       └── repo/
-│       │            └── JobRepo.java
-│       └── webapp/
-│           └── views/
-│               ├── home.jsp
-│               ├── addjob.jsp
-│               ├── success.jsp
-│               └── viewalljobs.jsp
-├── pom.xml
+├── backend/                 Spring Boot REST API
+│   ├── src/main/java/com/example/JobApp/
+│   │   ├── controller/      JobController (REST endpoints)
+│   │   ├── model/           JobPost (JPA entity)
+│   │   ├── repo/            JobRepo (JpaRepository)
+│   │   └── service/         JobService (business logic)
+│   ├── src/main/resources/application.properties
+│   └── pom.xml
+├── frontend/                React app
+│   ├── public/
+│   ├── src/components/      AllPosts, Create, Edit, Navbar, ...
+│   └── package.json
 └── README.md
 ```
 
-## Application Flow
-
-The application follows the MVC architecture:
+## Architecture
 
 ```text
-User
-  |
-  v
-JobController
-  |
-  v
-JobService
-  |
-  v
-JobRepo
-  |
-  v
-ArrayList<JobPost>
+React (localhost:3000)
+   |  HTTP (Axios)
+   v
+JobController  ->  JobService  ->  JobRepo  ->  PostgreSQL
+(Spring Boot, localhost:8080)
 ```
 
-- **Controller:** Handles HTTP requests and returns views.
-- **Service:** Handles application logic and communicates with the repository.
-- **Repository:** Stores and retrieves job posts.
-- **Model:** Represents the details of a job post.
+## API Endpoints
+
+| Method | Endpoint                      | Description            |
+|--------|-------------------------------|------------------------|
+| GET    | `/jobPosts`                   | Get all job posts      |
+| GET    | `/jobPost/{postId}`           | Get one job post       |
+| POST   | `/jobPost`                    | Add a job post         |
+| PUT    | `/jobPost`                    | Update a job post      |
+| DELETE | `/jobPost/{postId}`           | Delete a job post      |
+| GET    | `/jobPosts/keyword/{keyword}` | Search by keyword      |
+| GET    | `/load`                       | Load sample job posts  |
 
 ## How to Run
 
-1. Clone this repository:
+### Prerequisites
+- Java 21 and Maven
+- Node.js (LTS) and npm
+- PostgreSQL running locally
 
-   ```bash
-   git clone https://github.com/tanmya9/Job-App.git
+### 1. Clone the repository
+```bash
+git clone https://github.com/tanmya9/Job-App.git
+cd Job-App
+```
+
+### 2. Run the backend
+1. Create a PostgreSQL database (default: `postgres`).
+2. Set your DB details in `backend/src/main/resources/application.properties`:
+   ```properties
+   spring.datasource.url=jdbc:postgresql://localhost:5432/postgres
+   spring.datasource.username=YOUR_USERNAME
+   spring.datasource.password=YOUR_PASSWORD
+   spring.jpa.hibernate.ddl-auto=update
    ```
-
-2. Open the project in IntelliJ IDEA or your preferred Java IDE.
-
-3. Make sure Java and Maven are installed.
-
-4. Run the Spring Boot application from the main application class.
-
-5. Open your browser and visit:
-
-   ```text
-   http://localhost:8080/
-   ```
-
-## Important Note
-
-Currently, job posts are stored in an in-memory `ArrayList`.
-
-This means:
-- Newly added job posts are available while the application is running.
-- Data is not permanently stored.
-- Newly added job posts will be lost when the application restarts.
-
-## Learning Objectives
-
-This project helps in understanding:
-
-- Spring MVC
-- Controller, Service, and Repository layers
-- Dependency Injection
-- Spring annotations
-- GET and POST requests
-- Form data binding
-- Passing data from Controller to JSP using Model
-- Basic CRUD concepts
-
-## Future Improvements
-
-- Add database integration using MySQL
-- Implement update and delete functionality
-- Add job search functionality
-- Add user authentication
-- Implement pagination
-
----
-
-**Author:** Tanmya Srivastava
+3. Open the `backend` folder in IntelliJ and run `JobAppApplication`.
+4. The API runs at
